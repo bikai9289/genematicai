@@ -50,6 +50,8 @@ function Tile({
         <img
           src={clip.poster}
           alt=""
+          width={360}
+          height={640}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"

@@ -272,7 +272,7 @@ function RootComponent() {
           <TopBanner />
           <Outlet />
           <SandboxPreviewBridge />
-          <Toaster position="top-center" richColors />
+          <Toaster position="bottom-right" richColors />
           <GoogleOneTap />
           {analytics?.gaId ? (
             <GoogleAnalytics

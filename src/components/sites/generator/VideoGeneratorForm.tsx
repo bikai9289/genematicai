@@ -140,7 +140,7 @@ export function VideoGeneratorForm({
           <div className="space-y-2">
             <Label className="text-muted-foreground text-xs font-bold tracking-wider uppercase">
               {supportsFirstLastFrame
-                ? `${m['app.generator.reference_image']()} (首帧/尾帧)`
+                ? `${m['app.generator.reference_image']()} (${m['app.generator.first_last_frame']()})`
                 : m['app.generator.reference_image']()}
             </Label>
 
@@ -326,7 +326,7 @@ export function VideoGeneratorForm({
                       : 'bg-muted/80 text-muted-foreground hover:text-foreground'
                   )}
                 >
-                  {r}
+                  {r.toLowerCase().endsWith('p') ? r.toLowerCase() : r}
                 </button>
               ))}
             </div>

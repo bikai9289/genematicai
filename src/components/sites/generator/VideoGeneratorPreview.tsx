@@ -1,7 +1,9 @@
 import React from 'react';
 import { RotateCcw, Video } from 'lucide-react';
 
+import { Link } from '@/core/i18n/navigation';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import { DownloadButton } from '@/components/download-button';
 import { Button, buttonVariants } from '@/components/ui/button';
 
@@ -43,9 +45,9 @@ export function VideoGeneratorPreview({
               <div className="border-primary size-12 animate-spin rounded-full border-4 border-t-transparent sm:size-14" />
             </div>
             <div>
-              <h3 className="text-foreground text-base font-bold sm:text-lg">
+              <p className="text-foreground text-base font-bold sm:text-lg">
                 {m['app.generator.generating']()}
-              </h3>
+              </p>
               <p className="text-muted-foreground mt-1 text-xs sm:text-sm">
                 {progressText}
               </p>
@@ -96,9 +98,9 @@ export function VideoGeneratorPreview({
             <div className="bg-destructive/10 flex size-16 items-center justify-center rounded-2xl shadow-inner">
               <Video className="text-destructive size-8 opacity-70" />
             </div>
-            <h3 className="text-foreground mt-4 text-base font-bold sm:text-lg">
+            <p className="text-foreground mt-4 text-base font-bold sm:text-lg">
               {m['app.generator.preview_unavailable_title']()}
-            </h3>
+            </p>
             <p className="text-muted-foreground mt-1.5 max-w-sm text-xs sm:text-sm">
               {m['app.generator.preview_unavailable_subtitle']()}
             </p>
@@ -135,14 +137,48 @@ export function VideoGeneratorPreview({
             <div className="bg-primary/10 flex size-16 items-center justify-center rounded-md shadow-inner">
               <Video className="text-primary size-8 opacity-70" />
             </div>
-            <h3 className="text-foreground mt-4 text-base font-bold sm:text-lg">
-              {title ?? m['app.generator.video_title']()}
-            </h3>
-            <p className="text-muted-foreground mt-1.5 max-w-sm text-xs sm:text-sm">
+            <p className="text-muted-foreground mt-4 max-w-sm text-xs leading-relaxed sm:text-sm">
               {description ?? m['app.generator.video_subtitle']()}
             </p>
           </div>
         )}
+      </div>
+
+      {/* Related Tools Strip */}
+      <div className="border-border/60 relative z-10 mt-6 flex flex-wrap items-center gap-2 border-t pt-4 text-xs">
+        <span className="text-muted-foreground font-medium">
+          {getLocale() === 'zh' ? '更多工具：' : 'Try next:'}
+        </span>
+        <Link
+          href="/nano-banana-2"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Nano Banana 2
+        </Link>
+        <Link
+          href="/seedance-2-5-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Seedance 2.5
+        </Link>
+        <Link
+          href="/wan-3-0-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Wan 3.0
+        </Link>
+        <Link
+          href="/kling-3-0-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Kling 3.0
+        </Link>
+        <Link
+          href="/hailuo-2-3-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Hailuo 2.3
+        </Link>
       </div>
     </div>
   );

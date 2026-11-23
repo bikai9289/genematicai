@@ -25,21 +25,23 @@ async function GET({ request }: { request: Request }) {
         status: PromptStatus.PUBLISHED,
       });
 
-      const transformed = prompts.map((p) => ({
-        id: p.id,
-        title: p.promptTitle || p.title,
-        description: p.promptDescription || p.description,
-        prompt: p.promptDescription || p.description,
-        image: p.image || '',
-        videoUrl: p.type === 'video' ? p.image || '' : null,
-        type: p.type,
-        createdAt:
-          p.createdAt instanceof Date
-            ? p.createdAt.toISOString()
-            : String(p.createdAt),
-      }));
+      if (prompts.length > 0) {
+        const transformed = prompts.map((p) => ({
+          id: p.id,
+          title: p.promptTitle || p.title,
+          description: p.promptDescription || p.description,
+          prompt: p.promptDescription || p.description,
+          image: p.image || '',
+          videoUrl: p.type === 'video' ? p.image || '' : null,
+          type: p.type,
+          createdAt:
+            p.createdAt instanceof Date
+              ? p.createdAt.toISOString()
+              : String(p.createdAt),
+        }));
 
-      return respData(transformed);
+        return respData(transformed);
+      }
     }
 
     const showcases = await getLatestShowcases({

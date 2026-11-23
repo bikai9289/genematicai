@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowRight, Play, Sparkles } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -84,8 +82,8 @@ export function Hero() {
         </p>
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <Link
-            href="/ai-video-generator"
+          <a
+            href="#studio"
             className={cn(
               buttonVariants({ size: 'lg' }),
               'group shadow-primary/25 h-12 w-full px-7 text-[0.95rem] font-semibold shadow-lg sm:w-auto'
@@ -93,7 +91,7 @@ export function Hero() {
           >
             {m['genematic.home.photo_cta']()}
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
+          </a>
           <Link
             href="/ai-video-generator"
             className={cn(

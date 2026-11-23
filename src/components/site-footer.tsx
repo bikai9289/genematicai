@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from 'react';
+import type { ComponentType, ReactNode, SVGProps } from 'react';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
@@ -33,11 +33,13 @@ export function SiteFooter({
   columns,
   socials,
   copyright,
+  badges,
 }: {
   tagline?: string;
   columns?: FooterColumn[];
   socials?: FooterSocial[];
   copyright?: string;
+  badges?: ReactNode;
 }) {
   const year = new Date().getFullYear();
 
@@ -150,6 +152,9 @@ export function SiteFooter({
             {copyright ||
               `© ${year} ${envConfigs.app_name}. All rights reserved.`}
           </span>
+          {badges && (
+            <div className="flex flex-wrap items-center gap-3">{badges}</div>
+          )}
         </div>
       </div>
     </footer>

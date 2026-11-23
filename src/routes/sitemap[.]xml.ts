@@ -9,6 +9,11 @@ const STATIC_PATHS = [
   '',
   '/pricing',
   '/ai-video-generator',
+  '/seedance-2-5-video-generator',
+  '/wan-3-0-video-generator',
+  '/kling-3-0-video-generator',
+  '/hailuo-2-3-video-generator',
+  '/nano-banana-2',
   '/ai-dance-video-generator',
   '/ai-image-generator',
   '/video-face-swap',
@@ -65,10 +70,15 @@ export const Route = createFileRoute('/sitemap.xml')({
             '/ai-dance-video-generator',
             '/ai-image-generator',
             '/ai-video-generator',
+            '/seedance-2-5-video-generator',
+            '/wan-3-0-video-generator',
+            '/kling-3-0-video-generator',
+            '/hailuo-2-3-video-generator',
+            '/nano-banana-2',
             '/posts',
             '/video-face-swap',
           ].includes(path)
-            ? '2026-10-24'
+            ? '2026-11-22'
             : undefined,
           changeFrequency: 'monthly',
           priority: path === '' ? 1 : path.includes('generator') ? 0.9 : 0.8,

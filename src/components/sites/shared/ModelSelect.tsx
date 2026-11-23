@@ -10,7 +10,7 @@ import {
   SelectTrigger,
 } from '@/components/ui/select';
 
-import { ModelConfig } from './models';
+import { calculateCredits, ModelConfig } from './models';
 
 interface ModelSelectProps {
   models: ModelConfig[];
@@ -38,6 +38,8 @@ export function ModelSelect({
               <img
                 src={current.icon}
                 alt=""
+                width={20}
+                height={20}
                 className="h-5 w-5 shrink-0 rounded-full object-cover"
               />
             )}
@@ -63,6 +65,8 @@ export function ModelSelect({
                 <img
                   src={mItem.icon}
                   alt=""
+                  width={20}
+                  height={20}
                   className="h-5 w-5 shrink-0 rounded-full object-cover"
                 />
               )}
@@ -79,7 +83,13 @@ export function ModelSelect({
                 </div>
               </div>
               <span className="text-muted-foreground ml-auto shrink-0 pl-3 font-mono text-[11px]">
-                {mItem.credits} cr
+                {calculateCredits(mItem.id, mItem.type, {
+                  duration:
+                    mItem.defaultDuration || mItem.supportedDurations?.[0],
+                  resolution:
+                    mItem.defaultResolution || mItem.supportedResolutions?.[0],
+                })}{' '}
+                cr
               </span>
             </div>
           </SelectItem>

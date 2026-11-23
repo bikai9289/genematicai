@@ -1,5 +1,3 @@
-'use client';
-
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
@@ -9,6 +7,7 @@ import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { Pricing } from '@/blocks/pricing';
 import { SupportWidget } from '@/blocks/support-widget';
+import { VideoGeneratorWorkspace } from '@/components/sites/generator/VideoGeneratorWorkspace';
 import { CoreFeatures } from '@/components/sites/root/CoreFeatures';
 import { FaqCta } from '@/components/sites/root/FaqCta';
 import { Hero } from '@/components/sites/root/Hero';
@@ -19,9 +18,8 @@ import { UsageSteps } from '@/components/sites/root/UsageSteps';
 import { ShowcasesFlowDynamic } from '@/components/sites/showcase/ShowcasesFlowDynamic';
 
 /**
- * Genematic AI Landing Page migrated from cloudflare branch.
- * Complete with Hero, Showcases Flow, Logos, Image-to-Video Showcase,
- * Features, Benefits, Workflow, Community Proof, Pricing, FAQ & CTA.
+ * Genematic AI Landing Page.
+ * Landing page = fulfillment page: embeds Photo-to-Video workspace directly below Hero.
  */
 function HomePage() {
   return (
@@ -31,7 +29,29 @@ function HomePage() {
         {/* 1. Cinematic Cloudflare-Style Hero */}
         <Hero />
 
-        {/* 2. Trending AI Showcases Flow */}
+        {/* 2. On-Page Photo to Video AI Studio (Landing Page = Fulfillment Page) */}
+        <section
+          id="studio"
+          className="border-border/60 bg-background scroll-mt-20 border-t py-14 sm:py-20"
+        >
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+              <h2 className="text-foreground font-serif text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {m['genematic.home.studio_title']()}
+              </h2>
+              <p className="text-muted-foreground mt-3 text-base leading-relaxed sm:text-lg">
+                {m['genematic.home.studio_subtitle']()}
+              </p>
+            </div>
+            <VideoGeneratorWorkspace
+              initialMode="image-to-video"
+              previewTitle={m['genematic.home.studio_title']()}
+              previewDescription={m['genematic.home.studio_subtitle']()}
+            />
+          </div>
+        </section>
+
+        {/* 3. Trending AI Showcases Flow */}
         <ShowcasesFlowDynamic
           hideWhenEmpty
           title={m['app.generator.trending_title']()}

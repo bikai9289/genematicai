@@ -1,35 +1,21 @@
-'use client';
-
-import React, { useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ChevronDown, Sparkles, Video, Wand2 } from 'lucide-react';
+import { ChevronDown, Sparkles, Video } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 
 export function FaqCta() {
   const faqs = [
-    {
-      q: m['landing.faq.q1'](),
-      a: m['landing.faq.a1'](),
-    },
-    {
-      q: m['landing.faq.q2'](),
-      a: m['landing.faq.a2'](),
-    },
-    {
-      q: m['landing.faq.q3'](),
-      a: m['landing.faq.a3'](),
-    },
-    {
-      q: m['landing.faq.q4'](),
-      a: m['landing.faq.a4'](),
-    },
+    { q: m['landing.faq.q1'](), a: m['landing.faq.a1']() },
+    { q: m['landing.faq.q2'](), a: m['landing.faq.a2']() },
+    { q: m['landing.faq.q3'](), a: m['landing.faq.a3']() },
+    { q: m['landing.faq.q4'](), a: m['landing.faq.a4']() },
+    { q: m['landing.faq.q5'](), a: m['landing.faq.a5']() },
+    { q: m['landing.faq.q6'](), a: m['landing.faq.a6']() },
+    { q: m['landing.faq.q7'](), a: m['landing.faq.a7']() },
+    { q: m['landing.faq.q8'](), a: m['landing.faq.a8']() },
   ];
-
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <>
@@ -52,35 +38,23 @@ export function FaqCta() {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((item, idx) => {
-              const isOpen = openIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className="bg-card border-border/80 overflow-hidden rounded-2xl border transition-colors"
-                >
-                  <button
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="hover:bg-muted/40 flex w-full items-center justify-between p-5 text-left transition-colors sm:p-6"
-                  >
-                    <span className="text-foreground text-base font-semibold sm:text-lg">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        'text-muted-foreground size-5 shrink-0 transition-transform duration-200',
-                        isOpen && 'text-primary rotate-180'
-                      )}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="text-muted-foreground border-border/60 border-t px-5 pt-3 pb-5 text-sm leading-relaxed sm:px-6 sm:pb-6 sm:text-base">
-                      {item.a}
-                    </div>
-                  )}
+            {faqs.map((item, idx) => (
+              <details
+                key={idx}
+                open={idx === 0}
+                className="group bg-card border-border/80 overflow-hidden rounded-2xl border transition-colors"
+              >
+                <summary className="hover:bg-muted/40 flex cursor-pointer list-none items-center justify-between p-5 text-left transition-colors sm:p-6 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-foreground text-base font-semibold sm:text-lg">
+                    {item.q}
+                  </h3>
+                  <ChevronDown className="text-muted-foreground group-open:text-primary size-5 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="text-muted-foreground border-border/60 border-t px-5 pt-3 pb-5 text-sm leading-relaxed sm:px-6 sm:pb-6 sm:text-base">
+                  {item.a}
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </section>

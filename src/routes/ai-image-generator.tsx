@@ -1,10 +1,9 @@
-'use client';
-
-import React from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { Sparkles } from 'lucide-react';
 
+import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
+import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { ImageGeneratorWorkspace } from '@/components/sites/generator/ImageGeneratorWorkspace';
@@ -57,6 +56,42 @@ function AIImageGeneratorPage() {
 }
 
 export const Route = createFileRoute('/ai-image-generator')({
+  loader: () => ({ locale: getLocale() }),
+  head: ({ loaderData }) => {
+    const locale = loaderData?.locale ?? 'en';
+    const title = `${m['app.generator.image_title']({}, { locale })} | Genematic AI`;
+    const description = m['app.generator.image_subtitle']({}, { locale });
+    const canonical = localizeUrl(`${envConfigs.app_url}/ai-image-generator`, {
+      locale,
+    }).href;
+    return {
+      meta: [
+        { title },
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { property: 'og:url', content: canonical },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: title },
+        { name: 'twitter:description', content: description },
+      ],
+      links: [
+        { rel: 'canonical', href: canonical },
+        ...locales.map((loc) => ({
+          rel: 'alternate',
+          hrefLang: loc,
+          href: localizeUrl(`${envConfigs.app_url}/ai-image-generator`, {
+            locale: loc,
+          }).href,
+        })),
+        {
+          rel: 'alternate',
+          hrefLang: 'x-default',
+          href: `${envConfigs.app_url}/ai-image-generator`,
+        },
+      ],
+    };
+  },
   validateSearch: (search: Record<string, unknown>) => {
     return {
       prompt: typeof search.prompt === 'string' ? search.prompt : undefined,

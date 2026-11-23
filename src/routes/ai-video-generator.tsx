@@ -4,7 +4,7 @@ import { Sparkles } from 'lucide-react';
 
 import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
-import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
+import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { VideoGeneratorWorkspace } from '@/components/sites/generator/VideoGeneratorWorkspace';
@@ -72,7 +72,21 @@ export const Route = createFileRoute('/ai-video-generator')({
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
       ],
-      links: [{ rel: 'canonical', href: canonical }],
+      links: [
+        { rel: 'canonical', href: canonical },
+        ...locales.map((loc) => ({
+          rel: 'alternate',
+          hrefLang: loc,
+          href: localizeUrl(`${envConfigs.app_url}/ai-video-generator`, {
+            locale: loc,
+          }).href,
+        })),
+        {
+          rel: 'alternate',
+          hrefLang: 'x-default',
+          href: `${envConfigs.app_url}/ai-video-generator`,
+        },
+      ],
     };
   },
   validateSearch: (search: Record<string, unknown>) => {

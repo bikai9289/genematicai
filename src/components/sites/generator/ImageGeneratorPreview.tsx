@@ -2,7 +2,9 @@ import React from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { Image as ImageIcon, RotateCcw, Video } from 'lucide-react';
 
+import { Link } from '@/core/i18n/navigation';
 import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import { DownloadButton } from '@/components/download-button';
 import { Button, buttonVariants } from '@/components/ui/button';
 
@@ -69,9 +71,9 @@ export function ImageGeneratorPreview({
               <div className="border-primary size-10 animate-spin rounded-full border-4 border-t-transparent sm:size-12" />
             </div>
             <div>
-              <h3 className="text-foreground text-base font-bold sm:text-lg">
+              <p className="text-foreground text-base font-bold sm:text-lg">
                 {m['app.generator.generating']()}
-              </h3>
+              </p>
               <p className="text-muted-foreground mt-1 text-xs sm:text-sm">
                 {progressText}
               </p>
@@ -118,9 +120,9 @@ export function ImageGeneratorPreview({
             <div className="bg-destructive/10 flex size-16 items-center justify-center rounded-2xl shadow-inner">
               <ImageIcon className="text-destructive size-8 opacity-70" />
             </div>
-            <h3 className="text-foreground mt-4 text-base font-bold sm:text-lg">
+            <p className="text-foreground mt-4 text-base font-bold sm:text-lg">
               {m['app.generator.preview_unavailable_title']()}
-            </h3>
+            </p>
             <p className="text-muted-foreground mt-1.5 max-w-sm text-xs sm:text-sm">
               {m['app.generator.preview_unavailable_subtitle']()}
             </p>
@@ -154,14 +156,39 @@ export function ImageGeneratorPreview({
             <div className="bg-primary/10 flex size-16 items-center justify-center rounded-2xl shadow-inner">
               <ImageIcon className="text-primary size-8 opacity-70" />
             </div>
-            <h3 className="text-foreground mt-4 text-base font-bold sm:text-lg">
+            <p className="text-foreground mt-4 text-base font-bold sm:text-lg">
               {m['app.generator.image_title']()}
-            </h3>
+            </p>
             <p className="text-muted-foreground mt-1.5 max-w-sm text-xs sm:text-sm">
               {m['app.generator.image_subtitle']()}
             </p>
           </div>
         )}
+      </div>
+
+      {/* Related Tools Strip */}
+      <div className="border-border/60 relative z-10 mt-6 flex flex-wrap items-center gap-2 border-t pt-4 text-xs">
+        <span className="text-muted-foreground font-medium">
+          {getLocale() === 'zh' ? '相关工具：' : 'Explore next:'}
+        </span>
+        <Link
+          href="/ai-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          {getLocale() === 'zh' ? '图片生成视频' : 'Photo to Video AI'}
+        </Link>
+        <Link
+          href="/seedance-2-5-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Seedance 2.5
+        </Link>
+        <Link
+          href="/wan-3-0-video-generator"
+          className="bg-muted/60 hover:bg-muted text-foreground/90 rounded-full px-3 py-1 font-medium transition-colors"
+        >
+          Wan 3.0
+        </Link>
       </div>
     </div>
   );

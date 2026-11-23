@@ -24,15 +24,35 @@ export function Footer() {
       title: m['landing.footer.product'](),
       links: [
         {
-          label: 'AI Video Generator',
+          label: m['app.generator.video_title'](),
           href: '/ai-video-generator',
         },
         {
-          label: 'AI Image Generator',
+          label: m['genematic.seedance.heading'](),
+          href: '/seedance-2-5-video-generator',
+        },
+        {
+          label: m['genematic.wan.heading'](),
+          href: '/wan-3-0-video-generator',
+        },
+        {
+          label: m['genematic.kling.heading'](),
+          href: '/kling-3-0-video-generator',
+        },
+        {
+          label: m['genematic.hailuo.heading'](),
+          href: '/hailuo-2-3-video-generator',
+        },
+        {
+          label: m['genematic.nanobanana.heading'](),
+          href: '/nano-banana-2',
+        },
+        {
+          label: m['app.generator.image_title'](),
           href: '/ai-image-generator',
         },
         {
-          label: 'Prompts Library',
+          label: m['app.generator.prompts_title'](),
           href: '/prompts',
         },
         {
@@ -74,6 +94,24 @@ export function Footer() {
       tagline={m['landing.footer.tagline']()}
       columns={columns}
       socials={socials}
+      badges={
+        <a
+          href="https://showmebest.ai"
+          target="_blank"
+          rel="noopener"
+          className="inline-block opacity-90 transition-opacity hover:opacity-100"
+        >
+          <img
+            src="https://showmebest.ai/badge/feature-badge-dark.webp"
+            alt="Featured on ShowMeBestAI"
+            width={220}
+            height={60}
+            loading="lazy"
+            decoding="async"
+            className="h-9 w-auto"
+          />
+        </a>
+      }
     />
   );
 }

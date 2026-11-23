@@ -1,7 +1,3 @@
-'use client';
-
-import React from 'react';
-
 import { m } from '@/paraglide/messages.js';
 
 const LOGO_ITEMS = [
@@ -32,6 +28,8 @@ export function Logos() {
               <img
                 src={item.src}
                 alt={item.name}
+                width={22}
+                height={22}
                 loading="lazy"
                 decoding="async"
                 className="size-5 shrink-0 rounded-full object-cover sm:size-5.5"
