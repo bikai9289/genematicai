@@ -43,11 +43,10 @@ function HomePage() {
                 {m['genematic.home.studio_subtitle']()}
               </p>
             </div>
-            <VideoGeneratorWorkspace
-              initialMode="image-to-video"
-              previewTitle={m['genematic.home.studio_title']()}
-              previewDescription={m['genematic.home.studio_subtitle']()}
-            />
+            {/* No previewTitle/previewDescription here: the h2 above already
+                carries that copy; repeating it in the preview panel duplicated
+                the heading text in the DOM. */}
+            <VideoGeneratorWorkspace initialMode="image-to-video" />
           </div>
         </section>
 

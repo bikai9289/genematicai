@@ -25,7 +25,7 @@ export function VideoFaceSwapPage() {
               {m['genematic.face_swap.badge']()}
             </div>
             <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
-              {m['genematic.face_swap.title']()}
+              {m['genematic.face_swap.h1']()}
             </h1>
             <p className="text-muted-foreground mx-auto mt-6 max-w-3xl text-lg leading-8">
               {m['genematic.face_swap.subtitle']()}

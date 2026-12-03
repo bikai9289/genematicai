@@ -22,11 +22,30 @@ const STATIC_PATHS = [
   '/terms-of-service',
 ];
 
+// Last *significant* content change per page (YYYY-MM-DD). Bump only the entry
+// for the page you actually changed — never request/build time, never all at
+// once, or lastmod stops carrying any signal.
+const PAGE_LASTMOD: Record<string, string | undefined> = {
+  '': '2026-12-03',
+  '/pricing': '2026-12-03',
+  '/ai-video-generator': '2026-11-22',
+  '/seedance-2-5-video-generator': '2026-11-22',
+  '/wan-3-0-video-generator': '2026-11-22',
+  '/kling-3-0-video-generator': '2026-11-22',
+  '/hailuo-2-3-video-generator': '2026-11-22',
+  '/nano-banana-2': '2026-11-22',
+  '/ai-dance-video-generator': '2026-11-22',
+  '/ai-image-generator': '2026-11-22',
+  '/video-face-swap': '2026-12-03',
+  '/posts': '2026-11-22',
+  '/privacy-policy': '2026-11-22',
+  '/terms-of-service': '2026-11-22',
+};
+
+// changefreq/priority are ignored by Google, so they are not emitted.
 type Entry = {
   path: string;
   lastModified?: string;
-  changeFrequency: string;
-  priority: number;
 };
 
 function urlFor(path: string, locale: string): string {
@@ -47,8 +66,6 @@ function entryXml(e: Entry): string {
     `    <loc>${urlFor(e.path, baseLocale)}</loc>`,
     alternates,
     e.lastModified ? `    <lastmod>${e.lastModified}</lastmod>` : null,
-    `    <changefreq>${e.changeFrequency}</changefreq>`,
-    `    <priority>${e.priority}</priority>`,
     '  </url>',
   ]
     .filter(Boolean)
@@ -61,27 +78,7 @@ export const Route = createFileRoute('/sitemap.xml')({
       GET: async () => {
         const entries: Entry[] = STATIC_PATHS.map((path) => ({
           path,
-          // Only dates of significant content changes, never request/build time.
-          lastModified: [
-            '',
-            '/pricing',
-            '/privacy-policy',
-            '/terms-of-service',
-            '/ai-dance-video-generator',
-            '/ai-image-generator',
-            '/ai-video-generator',
-            '/seedance-2-5-video-generator',
-            '/wan-3-0-video-generator',
-            '/kling-3-0-video-generator',
-            '/hailuo-2-3-video-generator',
-            '/nano-banana-2',
-            '/posts',
-            '/video-face-swap',
-          ].includes(path)
-            ? '2026-11-22'
-            : undefined,
-          changeFrequency: 'monthly',
-          priority: path === '' ? 1 : path.includes('generator') ? 0.9 : 0.8,
+          lastModified: PAGE_LASTMOD[path],
         }));
 
         // Static built-in blog posts
@@ -89,8 +86,6 @@ export const Route = createFileRoute('/sitemap.xml')({
           entries.push({
             path: `/posts/${post.slug}`,
             lastModified: post.updatedAt,
-            changeFrequency: 'monthly',
-            priority: 0.7,
           });
         }
 
@@ -111,8 +106,6 @@ export const Route = createFileRoute('/sitemap.xml')({
             entries.push({
               path: `/blog/${post.slug}`,
               lastModified: post.createdAt,
-              changeFrequency: 'monthly',
-              priority: 0.6,
             });
           }
         } catch {
@@ -121,8 +114,6 @@ export const Route = createFileRoute('/sitemap.xml')({
             entries.push({
               path: `/blog/${post.slug}`,
               lastModified: post.createdAt,
-              changeFrequency: 'monthly',
-              priority: 0.6,
             });
           }
         }

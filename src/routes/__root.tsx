@@ -16,6 +16,7 @@ import { ThemeProvider } from 'next-themes';
 import { SessionProvider, type AuthSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import { getPricingProduct } from '@/config/pricing';
 import { parseCookieConsent } from '@/lib/cookie-consent';
 import { getQueryClient } from '@/lib/query-client';
 import { m } from '@/paraglide/messages.js';
@@ -184,10 +185,37 @@ export const Route = createRootRoute({
           '@id': `${appUrl}/#application`,
           name: appName,
           applicationCategory: 'MultimediaApplication',
-          operatingSystem: 'All',
+          operatingSystem: 'Web',
           description: appDescription,
           url: `${appUrl}/workspace`,
           isAccessibleForFree: false,
+          // Single source of truth for pricing structured data. Do not emit a
+          // second node with this @id elsewhere (e.g. /pricing): duplicate
+          // definitions should stay consistent across pages.
+          offers: (() => {
+            const packs = [
+              'genematic_starter_v2',
+              'genematic_creator_v2',
+              'genematic_studio_v2',
+            ]
+              .map((id) => getPricingProduct(id))
+              .filter((p): p is NonNullable<typeof p> => Boolean(p));
+            if (!packs.length) return undefined;
+            return {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'USD',
+              lowPrice: Math.min(...packs.map((p) => p.priceInCents)) / 100,
+              highPrice: Math.max(...packs.map((p) => p.priceInCents)) / 100,
+              offerCount: packs.length,
+              url: `${appUrl}/pricing`,
+              offers: packs.map((p) => ({
+                '@type': 'Offer',
+                name: p.productName,
+                price: p.priceInCents / 100,
+                priceCurrency: p.currency.toUpperCase(),
+              })),
+            };
+          })(),
         },
       ],
     };

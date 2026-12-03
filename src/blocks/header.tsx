@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useEffect, useState } from 'react';
 import {
   ChevronDown,
@@ -7,7 +5,6 @@ import {
   Image as ImageIcon,
   Menu,
   Sparkles,
-  Wand2,
   X,
 } from 'lucide-react';
 
@@ -26,7 +23,6 @@ import { ThemeToggle } from '@/components/theme-toggle';
 export function Header() {
   const [mounted, setMounted] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
-  const [promptsOpen, setPromptsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { data: session } = useSession();
   const user = session?.user;
@@ -152,70 +148,6 @@ export function Header() {
             )}
           </div>
 
-          {/* 提示词库 (Prompt Library) Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setPromptsOpen(true)}
-            onMouseLeave={() => setPromptsOpen(false)}
-          >
-            <button
-              type="button"
-              className="text-foreground/90 hover:text-primary flex cursor-pointer items-center gap-1.5 py-2 text-sm font-semibold transition-colors"
-            >
-              <Wand2 className="text-primary size-4" />
-              <span>
-                {mounted ? m['landing.nav.prompts']() : 'Prompt Library'}
-              </span>
-              <ChevronDown
-                className={`size-3.5 transition-transform duration-200 ${promptsOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {promptsOpen && (
-              <div className="bg-popover/95 text-popover-foreground border-border/80 animate-in fade-in slide-in-from-top-1 absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 rounded-2xl border p-2 shadow-2xl backdrop-blur-xl duration-150">
-                <Link
-                  href="/prompts?type=image"
-                  className="text-foreground hover:bg-muted/80 hover:text-primary flex items-start gap-3 rounded-xl p-2.5 transition-colors"
-                >
-                  <div className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                    <ImageIcon className="size-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold">
-                      {mounted
-                        ? m['landing.nav.prompts_image']()
-                        : 'AI Image Prompts'}
-                    </div>
-                    <div className="text-muted-foreground mt-0.5 text-[11px] leading-tight">
-                      {mounted
-                        ? m['landing.nav.prompts_image_desc']()
-                        : 'Inspiring text to image prompts'}
-                    </div>
-                  </div>
-                </Link>
-                <Link
-                  href="/prompts?type=video"
-                  className="text-foreground hover:bg-muted/80 hover:text-primary flex items-start gap-3 rounded-xl p-2.5 transition-colors"
-                >
-                  <div className="bg-primary/10 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg">
-                    <Clapperboard className="size-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold">
-                      {mounted
-                        ? m['landing.nav.prompts_video']()
-                        : 'AI Video Prompts'}
-                    </div>
-                    <div className="text-muted-foreground mt-0.5 text-[11px] leading-tight">
-                      {mounted
-                        ? m['landing.nav.prompts_video_desc']()
-                        : 'Creative text to video prompts'}
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            )}
-          </div>
-
           {/* 定价方案 (Pricing) */}
           <Link
             href="/pricing"
@@ -300,34 +232,6 @@ export function Header() {
                   className="text-foreground/80 hover:text-primary text-sm font-medium"
                 >
                   {mounted ? m['landing.nav.create_ai_video']() : 'AI Video'}
-                </Link>
-              </div>
-            </div>
-
-            {/* 提示词库 */}
-            <div className="border-border/60 space-y-2 border-b py-2">
-              <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase">
-                <Wand2 className="text-primary size-3.5" />
-                {mounted ? m['landing.nav.prompts']() : 'Prompt Library'}
-              </span>
-              <div className="flex flex-col gap-2 pl-3">
-                <Link
-                  href="/prompts?type=image"
-                  className="text-foreground/80 hover:text-primary text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {mounted
-                    ? m['landing.nav.prompts_image']()
-                    : 'AI Image Prompts'}
-                </Link>
-                <Link
-                  href="/prompts?type=video"
-                  className="text-foreground/80 hover:text-primary text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {mounted
-                    ? m['landing.nav.prompts_video']()
-                    : 'AI Video Prompts'}
                 </Link>
               </div>
             </div>

@@ -52,10 +52,6 @@ export function Footer() {
           href: '/ai-image-generator',
         },
         {
-          label: m['app.generator.prompts_title'](),
-          href: '/prompts',
-        },
-        {
           label: m['genematic.dance.heading'](),
           href: '/ai-dance-video-generator',
         },

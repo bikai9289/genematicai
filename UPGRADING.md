@@ -1,5 +1,12 @@
 # Upgrading an existing project
 
+## 2026-12-03 Public navigation and SEO consistency
+
+- Hide unfinished `/prompts` in desktop/mobile headers and the shared footer; keep noindex until reviewed content is available.
+- Keep one shared application definition with catalog-derived offers; remove the separate pricing-page definition.
+- Describe `/video-face-swap` as a face swap alternative with a brand-free heading. Portrait generation does not replace faces in existing videos.
+- Sitemap dates change only for significant page changes, never on build/request.
+
 ## 2026-10-24 Payment atomicity, screened private uploads and public page follow-up
 
 - Payment checkout, verified legacy paid-order repair, renewal, and provider refund writes now use `atomic()`. Subscription checkout and renewals require provider-reported amount/currency validation too. Replays from a different provider cannot fulfill an order. Renewal guards prevent duplicate or backward period advances. Provider-refunded orders use `refunded`, not `failed`.

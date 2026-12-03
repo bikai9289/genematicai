@@ -64,3 +64,6 @@ package-lock.json
 
 # Runtime image uploads (no-storage local fallback)
 /public/uploads/
+
+# Local audit evidence, browser profiles, logs and preview databases
+/artifacts/
