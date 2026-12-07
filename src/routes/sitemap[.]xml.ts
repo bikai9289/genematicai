@@ -27,7 +27,7 @@ const STATIC_PATHS = [
 // once, or lastmod stops carrying any signal.
 const PAGE_LASTMOD: Record<string, string | undefined> = {
   '': '2026-12-03',
-  '/pricing': '2026-12-03',
+  '/pricing': '2026-12-07',
   '/ai-video-generator': '2026-11-22',
   '/seedance-2-5-video-generator': '2026-11-22',
   '/wan-3-0-video-generator': '2026-11-22',
@@ -39,7 +39,7 @@ const PAGE_LASTMOD: Record<string, string | undefined> = {
   '/video-face-swap': '2026-12-03',
   '/posts': '2026-11-22',
   '/privacy-policy': '2026-11-22',
-  '/terms-of-service': '2026-11-22',
+  '/terms-of-service': '2026-12-07',
 };
 
 // changefreq/priority are ignored by Google, so they are not emitted.

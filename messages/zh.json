@@ -3416,5 +3416,15 @@
   "genematic.nanobanana.faq3_q": "Nano Banana 2 支持哪些分辨率？",
   "genematic.nanobanana.faq3_a": "在 Genematic AI 中支持 1K、2K 与 4K 分辨率导出。",
   "genematic.nanobanana.faq4_q": "可以把 Nano Banana 2 生成的图转成 AI 视频吗？",
-  "genematic.nanobanana.faq4_a": "可以。直接将生成图片上传到 Seedance 2.5、Wan 3.0、Kling 3.0 或 Hailuo 2.3 图生视频工作台即可让画面动起来。"
+  "genematic.nanobanana.faq4_a": "可以。直接将生成图片上传到 Seedance 2.5、Wan 3.0、Kling 3.0 或 Hailuo 2.3 图生视频工作台即可让画面动起来。",
+  "stp.pricing.rate_table_title": "Seedance 2.5 视频积分消耗对照（5 秒 / 10 秒）",
+  "stp.pricing.rate_table_subtitle": "10 秒视频为 5 秒消耗的 2 倍，提交生成前页面均会实时显示准确积分消耗。",
+  "stp.pricing.rate_col_resolution": "分辨率",
+  "stp.pricing.rate_col_5s": "5 秒视频",
+  "stp.pricing.rate_col_10s": "10 秒视频",
+  "stp.pricing.rate_credits_value": "{cost} 积分",
+  "stp.pricing.rate_10s_card_note": "10 秒视频为 2 倍积分（{c480} / {c720} / {c1080} 积分）",
+  "stp.pricing.rate_plan_clips_both": "约 {c5} 条 5s · 约 {c10} 条 10s",
+  "stp.pricing.rate_plan_clips_5s_only": "约 {c5} 条 5s",
+  "stp.pricing.rate_plan_clips_unavailable": "需更高档积分包"
 }

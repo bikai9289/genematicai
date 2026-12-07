@@ -3417,5 +3417,15 @@
   "genematic.nanobanana.faq3_q": "What resolutions does Nano Banana 2 support?",
   "genematic.nanobanana.faq3_a": "Nano Banana 2 supports 1K, 2K, and 4K outputs in Genematic AI.",
   "genematic.nanobanana.faq4_q": "Can I turn Nano Banana 2 images into AI videos?",
-  "genematic.nanobanana.faq4_a": "Yes. Use your generated image as the starting frame in our Photo to Video AI studio with Seedance 2.5, Wan 3.0, Kling 3.0, or Hailuo 2.3."
+  "genematic.nanobanana.faq4_a": "Yes. Use your generated image as the starting frame in our Photo to Video AI studio with Seedance 2.5, Wan 3.0, Kling 3.0, or Hailuo 2.3.",
+  "stp.pricing.rate_table_title": "Seedance 2.5 Credit Rates (5s & 10s)",
+  "stp.pricing.rate_table_subtitle": "10-second clips use exactly 2× the credits of 5-second clips. Exact cost is always displayed before you generate.",
+  "stp.pricing.rate_col_resolution": "Resolution",
+  "stp.pricing.rate_col_5s": "5s Clip",
+  "stp.pricing.rate_col_10s": "10s Clip",
+  "stp.pricing.rate_credits_value": "{cost} credits",
+  "stp.pricing.rate_10s_card_note": "10s clips cost 2× ({c480} / {c720} / {c1080} credits)",
+  "stp.pricing.rate_plan_clips_both": "~{c5}×5s · ~{c10}×10s",
+  "stp.pricing.rate_plan_clips_5s_only": "~{c5}×5s only",
+  "stp.pricing.rate_plan_clips_unavailable": "Needs higher pack"
 }

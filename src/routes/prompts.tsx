@@ -1,9 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { Sparkles } from 'lucide-react';
-import { z } from 'zod';
+import {
+  Check,
+  Copy,
+  Film,
+  Image as ImageIcon,
+  Sparkles,
+  Wand2,
+} from 'lucide-react';
+import { toast } from 'sonner';
 
 import { envConfigs } from '@/config';
 import { cn } from '@/lib/utils';
@@ -11,21 +18,55 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import {
+  getCuratedPrompts,
+  type CuratedPrompt,
+} from '@/components/sites/shared/curated-prompts-data';
 import { ShowcasesFlowDynamic } from '@/components/sites/showcase/ShowcasesFlowDynamic';
-
-const searchSchema = z.object({
-  type: z.enum(['image', 'video']).optional(),
-});
+import { Button } from '@/components/ui/button';
 
 function PromptsPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const currentType = search?.type;
+  const locale = getLocale();
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const curatedPrompts = getCuratedPrompts(locale, currentType);
 
   const handleTypeChange = (type?: 'image' | 'video') => {
     navigate({
       to: '/prompts',
       search: { type: type ?? undefined },
+    });
+  };
+
+  const handleCopyPrompt = (item: CuratedPrompt) => {
+    navigator.clipboard.writeText(item.prompt);
+    setCopiedId(item.id);
+    toast.success(m['app.generator.copied']());
+    setTimeout(() => {
+      setCopiedId((prev) => (prev === item.id ? null : prev));
+    }, 2000);
+  };
+
+  const handleUsePrompt = (item: CuratedPrompt) => {
+    try {
+      sessionStorage.setItem(
+        'nanobanana_joyflix_pending_generation_draft',
+        JSON.stringify({
+          generationRequested: false,
+          prompt: item.prompt,
+          modelId: item.modelId,
+          mode: item.type === 'video' ? 'text-to-video' : 'text-to-image',
+          createdAt: Date.now(),
+        })
+      );
+    } catch {}
+
+    void navigate({
+      to: item.targetRoute as any,
+      search: {} as any,
     });
   };
 
@@ -91,11 +132,87 @@ function PromptsPage() {
             </div>
           </div>
 
-          {/* Prompts Dynamic Flow */}
+          {/* Curated Prompts Grid */}
+          <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {curatedPrompts.map((item) => {
+              const isVideo = item.type === 'video';
+              const isCopied = copiedId === item.id;
+              return (
+                <article
+                  key={item.id}
+                  className="border-border/70 bg-card flex flex-col justify-between rounded-2xl border p-5 shadow-xs transition-shadow hover:shadow-md"
+                >
+                  <div>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="bg-primary/10 text-primary inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
+                        {isVideo ? (
+                          <Film className="size-3" />
+                        ) : (
+                          <ImageIcon className="size-3" />
+                        )}
+                        {item.category}
+                      </span>
+                      <span className="border-border/80 bg-muted/60 text-muted-foreground rounded-full border px-2.5 py-0.5 text-[11px] font-medium">
+                        {item.modelName}
+                      </span>
+                    </div>
+
+                    <h2 className="text-foreground text-base font-bold tracking-tight">
+                      {item.title}
+                    </h2>
+
+                    <div className="border-border/60 bg-muted/40 mt-3 rounded-xl border p-3.5">
+                      <p className="text-foreground/90 font-mono text-xs leading-relaxed">
+                        {item.prompt}
+                      </p>
+                    </div>
+
+                    <p className="text-muted-foreground mt-3 text-xs leading-relaxed">
+                      {item.tip}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2 pt-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleCopyPrompt(item)}
+                      className="flex-1 cursor-pointer gap-1.5 text-xs"
+                    >
+                      {isCopied ? (
+                        <Check className="size-3.5 text-emerald-500" />
+                      ) : (
+                        <Copy className="size-3.5" />
+                      )}
+                      <span>
+                        {isCopied
+                          ? m['app.generator.copied']()
+                          : m['app.generator.copy_prompt']()}
+                      </span>
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => handleUsePrompt(item)}
+                      className="flex-1 cursor-pointer gap-1.5 text-xs"
+                    >
+                      <Wand2 className="size-3.5" />
+                      <span>{m['app.generator.create_similar']()}</span>
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+
+          {/* Community / Admin-published Prompts Flow (renders when DB has items) */}
           <ShowcasesFlowDynamic
             usePrompts={true}
             type={currentType}
             hideCreateButton={false}
+            hideWhenEmpty={true}
+            className="mt-8 pb-0"
           />
         </div>
       </main>

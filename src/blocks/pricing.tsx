@@ -86,6 +86,18 @@ export function Pricing({
   );
   const paymentReady = enabledProviders.length > 0;
 
+  const seedanceRates = ['480p', '720p', '1080p'].map((resolution) => ({
+    resolution,
+    cost5s: calculateCredits('seedance-2-5', 'video', {
+      duration: '5s',
+      resolution,
+    }),
+    cost10s: calculateCredits('seedance-2-5', 'video', {
+      duration: '10s',
+      resolution,
+    }),
+  }));
+
   const plans: PricingPlan[] = [
     { id: 'starter', name: 'Starter', productId: 'genematic_starter_v2' },
     { id: 'creator', name: 'Creator', productId: 'genematic_creator_v2' },
@@ -106,17 +118,25 @@ export function Pricing({
         m['stp.pricing.credit_count']({ count: product.credits }),
         m['stp.pricing.feat_valid_1y'](),
         m['stp.pricing.model_cost_notice'](),
-        ...['480p', '720p', '1080p'].map((resolution) => {
-          const cost = calculateCredits('seedance-2-5', 'video', {
-            duration: '5s',
-            resolution,
-          });
-          const count = Math.floor(product.credits / cost);
+        ...seedanceRates.map(({ resolution, cost5s }) => {
+          const count = Math.floor(product.credits / cost5s);
           if (count === 0)
-            return m['stp.pricing.available_from_creator']({ cost });
+            return m['stp.pricing.available_from_creator']({ cost: cost5s });
           return count === 1
-            ? m['stp.pricing.resolution_example_one']({ resolution, cost })
-            : m['stp.pricing.resolution_example']({ resolution, cost, count });
+            ? m['stp.pricing.resolution_example_one']({
+                resolution,
+                cost: cost5s,
+              })
+            : m['stp.pricing.resolution_example']({
+                resolution,
+                cost: cost5s,
+                count,
+              });
+        }),
+        m['stp.pricing.rate_10s_card_note']({
+          c480: seedanceRates[0].cost10s.toLocaleString(),
+          c720: seedanceRates[1].cost10s.toLocaleString(),
+          c1080: seedanceRates[2].cost10s.toLocaleString(),
         }),
         m['stp.pricing.failure_refund'](),
       ],
@@ -475,6 +495,80 @@ export function Pricing({
               </div>
             );
           })}
+        </div>
+
+        {/* Seedance 2.5 5s & 10s Credit Rate Reference */}
+        <div className="border-border/80 bg-card/80 mx-auto mb-10 max-w-5xl rounded-3xl border p-6 backdrop-blur-xl sm:p-8">
+          <div className="mb-5 text-center">
+            <h2 className="text-foreground text-xl font-bold tracking-tight sm:text-2xl">
+              {m['stp.pricing.rate_table_title']()}
+            </h2>
+            <p className="text-muted-foreground mt-1.5 text-xs sm:text-sm">
+              {m['stp.pricing.rate_table_subtitle']()}
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-border/60 text-muted-foreground border-b">
+                  <th className="py-2.5 pr-4 font-semibold">
+                    {m['stp.pricing.rate_col_resolution']()}
+                  </th>
+                  <th className="px-4 py-2.5 font-semibold">
+                    {m['stp.pricing.rate_col_5s']()}
+                  </th>
+                  <th className="px-4 py-2.5 font-semibold">
+                    {m['stp.pricing.rate_col_10s']()}
+                  </th>
+                  {plans.map((plan) => (
+                    <th key={plan.id} className="px-4 py-2.5 font-semibold">
+                      {plan.name} ({plan.credits.toLocaleString()})
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-border/40 divide-y">
+                {seedanceRates.map(({ resolution, cost5s, cost10s }) => (
+                  <tr key={resolution}>
+                    <td className="text-foreground py-3 pr-4 font-bold uppercase">
+                      {resolution}
+                    </td>
+                    <td className="text-foreground/90 px-4 py-3 font-medium">
+                      {m['stp.pricing.rate_credits_value']({
+                        cost: cost5s.toLocaleString(),
+                      })}
+                    </td>
+                    <td className="text-foreground px-4 py-3 font-semibold">
+                      {m['stp.pricing.rate_credits_value']({
+                        cost: cost10s.toLocaleString(),
+                      })}
+                    </td>
+                    {plans.map((plan) => {
+                      const c5 = Math.floor(plan.credits / cost5s);
+                      const c10 = Math.floor(plan.credits / cost10s);
+                      const summary =
+                        c5 === 0
+                          ? m['stp.pricing.rate_plan_clips_unavailable']()
+                          : c10 === 0
+                            ? m['stp.pricing.rate_plan_clips_5s_only']({ c5 })
+                            : m['stp.pricing.rate_plan_clips_both']({
+                                c5,
+                                c10,
+                              });
+                      return (
+                        <td
+                          key={plan.id}
+                          className="text-muted-foreground px-4 py-3"
+                        >
+                          {summary}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <p className="text-muted-foreground mt-6 text-center text-sm">
